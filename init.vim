@@ -724,13 +724,6 @@ autocmd! FileType fzf tmap <C-k> <Up>
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-"                               eggjs-jf
-let g:eggjs_gf_loadpath = 'service\|proxy\|model\|controller\|io'
-au FileType javascript nmap <silent> <C-[> gf
-au FileType typescript nmap <silent> <C-[> gf
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 "                               undotree
 nnoremap wu :UndotreeToggle<CR>
 let g:undotree_WindowLayout = 3
@@ -877,44 +870,3 @@ cmp.setup({
 })
 EOF
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-
-""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-"                            claudecode.nvim
-lua << EOF
-require("claudecode").setup({
-  -- Server Configuration
-  port_range = { min = 10000, max = 65535 },
-  auto_start = true,
-  log_level = "info", -- "trace", "debug", "info", "warn", "error"
-  terminal_cmd = nil, -- Custom terminal command (default: "claude")
-
-  -- Send/Focus Behavior
-  focus_after_send = false,
-
-  -- Selection Tracking
-  track_selection = true,
-  visual_demotion_delay_ms = 50,
-
-  -- Terminal Configuration
-  terminal = {
-    split_side = "right", -- "left" or "right"
-    split_width_percentage = 0.30,
-    provider = "none", -- "auto", "snacks", "native", "external", "none"
-    auto_close = true,
-    snacks_win_opts = {},
-
-    provider_opts = {
-      external_terminal_cmd = nil,
-    },
-  },
-
-  -- Diff Integration
-  diff_opts = {
-    layout = "vertical", -- "vertical" or "horizontal"
-    open_in_new_tab = false,
-    keep_terminal_focus = false,
-    hide_terminal_in_new_tab = false,
-  },
-})
-EOF
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
