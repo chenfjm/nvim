@@ -231,7 +231,7 @@ let g:startify_change_to_dir = 0
 set foldmethod=expr
 set foldexpr=nvim_treesitter#foldexpr()
 lua << EOF
-require'nvim-treesitter.config'.setup {
+require'nvim-treesitter.configs'.setup {
   -- A list of parser names, or "all"
   ensure_installed = {"vim", "lua", "python", "go", "vue", "bash", "css", "html", "json", "make", "yaml" },
 
